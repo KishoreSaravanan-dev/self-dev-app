@@ -1,23 +1,35 @@
-# ASTA
+# ASTRA — Self Development App
 
-Frontend asset pack for the ASTRA goal-training app.
+A React and Vite productivity experience with an ASTRA-inspired visual system. The app combines a welcome flow, dashboard, client-side state store, animated UI, and a curated dark/crimson asset library.
 
-## Contents
-- `assets/branding/` — ASTRA logo and app mark
-- `assets/icons/` — lightweight inline-ready SVG icons
-- `assets/backgrounds/` — dark/red UI backgrounds
-- `assets/reference/` — optional visual reference
+## Tech stack
 
-## Intended stack
-HTML5 + CSS3 + Vanilla JavaScript only.
+- React 19 and TypeScript
+- Vite and Tailwind CSS
+- Zustand state management
+- Framer Motion
+- React Three Fiber / Three.js
 
-## Usage
-SVGs can be used directly with `<img src="...">` or in CSS.
-For a single-file prototype, keep these assets in the `assets/` directory.
+## Run locally
 
-## Design tokens
-Primary: black / charcoal
-Accent: crimson red
-Secondary: gold
-Success: restrained clover green
-Text: warm white
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Starts the Vite development server |
+| `npm run build` | Type-checks and builds the production bundle |
+| `npm run lint` | Runs Oxlint |
+| `npm run preview` | Previews the production build |
+
+## Structure
+
+- `src/pages/` — welcome and dashboard screens
+- `src/components/` — layout and glass UI components
+- `src/store/` — application state
+- `assets/` and `public/` — branding, iconography, background, and reference media
+- `legacy/` — earlier implementation assets retained for reference
