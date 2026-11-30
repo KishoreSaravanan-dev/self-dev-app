@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-0: #050505;
+    --bg-1: #08080a;
+    --bg-2: #0d0d10;
+    --bg-3: #121216;
+
+    --glass-surface-1: rgba(255, 255, 255, 0.035);
+    --glass-surface-2: rgba(255, 255, 255, 0.055);
+    --glass-surface-3: rgba(255, 255, 255, 0.08);
+    --glass-surface-hover: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-accent: rgba(184, 32, 44, 0.35);
+    --glass-border-gold: rgba(197, 163, 90, 0.35);
+    --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+    --red-deep: #8a141d;
+    --red-primary: #b8202c;
+    --red-bright: #d12c39;
+    --red-glow: rgba(184, 32, 44, 0.4);
+    --red-glow-strong: rgba(209, 44, 57, 0.65);
+
+    --gold-muted: #9e8242;
+    --gold-primary: #c5a35a;
+    --gold-bright: #e5c478;
+    --gold-glow: rgba(197, 163, 90, 0.3);
+
+    --shadow-level-1: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-level-2: 0 12px 32px rgba(0, 0, 0, 0.75);
+    --shadow-level-3: 0 24px 60px rgba(0, 0, 0, 0.9);
+    --shadow-glow-red: 0 0 30px var(--red-glow);
+    --shadow-glow-gold: 0 0 25px var(--gold-glow);
+  }
+
+  body {
+    @apply bg-bg-0 text-text-1 font-sans overflow-x-hidden;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.08), transparent 12%),
+      radial-gradient(circle at 80% 16%, rgba(184, 32, 44, 0.18), transparent 16%),
+      radial-gradient(circle at 52% 75%, rgba(255, 255, 255, 0.05), transparent 14%),
+      linear-gradient(180deg, #010101 0%, #07080b 25%, #050505 100%);
+    min-height: 100vh;
+  }
+
+  /* Ambient cinematic background effects */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    border-radius: 42% 58% 52% 48% / 38% 42% 58% 62%;
+    filter: blur(30px);
+    opacity: 0.9;
+    z-index: 0;
+  }
+
+  body::before {
+    width: 540px;
+    height: 540px;
+    left: -120px;
+    top: 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(10,10,14,0.35) 32%, rgba(184,32,44,0.32) 100%);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), inset 0 0 28px rgba(255,255,255,0.06);
+    transform: perspective(1200px) rotateX(18deg) rotateY(22deg);
+  }
+
+  body::after {
+    width: 600px;
+    height: 600px;
+    right: -140px;
+    bottom: -60px;
+    background: linear-gradient(135deg, rgba(184,32,44,0.18), rgba(12,12,16,0.4) 30%, rgba(255,255,255,0.08) 100%);
+    box-shadow: 0 28px 90px rgba(0,0,0,0.85), inset 0 0 32px rgba(255,255,255,0.05);
+    transform: perspective(1200px) rotateX(20deg) rotateY(-24deg);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-0);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--red-primary);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: var(--glass-surface-1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-level-1), var(--glass-highlight);
+    border-radius: 16px;
+  }
+
+  .glass-card {
+    @apply relative overflow-hidden transition-all duration-300 p-5 mb-4;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-level-2), var(--glass-highlight);
+    border-radius: 24px;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .glass-card:hover::before {
+    left: 200%;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-level-2), 0 0 20px rgba(184, 32, 44, 0.2);
+  }
+
+  .glass-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-[13px] tracking-wide uppercase transition-all duration-200 select-none relative overflow-hidden rounded-[16px];
+    background: linear-gradient(135deg, var(--red-bright) 0%, var(--red-deep) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px var(--red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  
+  .glass-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .glass-btn-primary:hover::before {
+    left: 200%;
+  }
+
+  .glass-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px var(--red-glow-strong);
+    background: linear-gradient(135deg, #e03240 0%, var(--red-primary) 100%);
+  }
+
+  .glass-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-[13px] tracking-wide uppercase transition-all duration-200 select-none relative overflow-hidden rounded-[16px];
+    background: var(--glass-surface-2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-1);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+  }
+
+  .glass-btn-secondary:hover {
+    background: var(--glass-surface-hover);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-input {
+    @apply w-full p-4 rounded-2xl text-[14px] transition-all duration-200;
+    background: rgba(13, 13, 16, 0.7);
+    border: 1px solid var(--glass-border);
+    color: var(--text-1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-input:focus {
+    border-color: var(--red-bright);
+    box-shadow: 0 0 15px var(--red-glow), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+    outline: none;
+  }
+
+  .glass-input::placeholder {
+    color: var(--text-3);
+  }
+}
